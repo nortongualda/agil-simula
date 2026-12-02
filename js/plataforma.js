@@ -213,9 +213,10 @@
   async function entrar(session, aposTroca) {
     if (!session) return telaLogin();
     const email = String(session.user.email || '').toLowerCase();
-    const { data: lista, error } = await sb.from('simula_acesso').select('email,nome,papel');
+    const { data: lista, error } = await sb.from('simula_acesso').select('email,nome,papel,ativo');
     const meu = !error && (lista || []).find(x => String(x.email).toLowerCase() === email);
     if (!meu) { await sb.auth.signOut(); return telaLogin(null, 'Este e-mail não tem acesso ao Ágil Simula. Fale com o administrador.'); }
+    if (meu.ativo === false) { await sb.auth.signOut(); return telaLogin(null, 'Este acesso ao Ágil Simula está desativado. Fale com o administrador.'); }
     if (!aposTroca && session.user.user_metadata && session.user.user_metadata.trocar_senha) return telaLogin('senha');
     ACESSO = {}; (lista || []).forEach(x => { ACESSO[String(x.email).toLowerCase()] = { nome: x.nome, papel: x.papel }; });
     EU = { email, nome: meu.nome || email, papel: meu.papel };

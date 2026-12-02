@@ -222,6 +222,8 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
     <div class="grp">Estudos</div>
     <button id="btnDup" title="Cria um novo estudo a partir deste, com nova referência"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M14.5 12v5M12 14.5h5M15 9V4H4v11h5"/></svg>Duplicar estudo</button>
     <button id="btnNovo" class="danger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo estudo</button>
+    <div class="grp" id="grpConfig" hidden>Configurações</div>
+    <button id="btnUsuarios" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Usuários</button>
   </nav>
   <div class="st"><div id="usr"></div><span id="navSt">Ágil Soluções Aduaneiras</span></div>
 </aside>
@@ -375,6 +377,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
 <script src="js/config.js"></script>
 <script src="js/plataforma.js"></script>
 <script src="js/planilha.js"></script>
+<script src="js/usuarios.js"></script>
 <script>
 (function(){
 if(window.pdfjsLib){try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}catch(e){}}
@@ -392,7 +395,7 @@ const TAB_ANO=2026; /* ano das tabelas embutidas: salário mínimo, CIPP, Frapor
 function novoItem(){return {ref:'',desc:'',ncm:'',qtd:0,unit:0,total:0,modo:'unit',peso:0,ii:0,ipi:0,pis:0,cofins:0,icms:null,ben:''};}
 function metaVazia(){return {id:null,codigo:null,versao:0,base:0,versaoKey:null,criadoEm:null,alterado:true};}
 function exemplo(){return {exemplo:true,meta:metaVazia(),
-  g:{cliente:'Cliente exemplo',exportador:'Exportador exemplo',fatura:'INV-0000',data:hoje,modal:'maritimo',origem:'Shanghai, CN',destino:'pecem',carga:'fcl',incoterm:'FOB',moeda:'USD',cambio:5.0096,moedaFS:'',cambioFS:0,rateio:'peso',vmerc:0,vmercManual:false,frete:3200,seguro:150,adicoes:2,icms:20,dias:20,c20:0,c40:1,imo:false,cbm:0,pbruto:0,bls:1,honor:HONOR_PADRAO,obsExtra:''},
+  g:{cliente:'Cliente exemplo',exportador:'Exportador exemplo',fatura:'INV-0000',data:hoje,modal:'maritimo',origem:'Shanghai, CN',destino:'pecem',carga:'fcl',incoterm:'FOB',moeda:'USD',cambio:5.0096,moedaFS:'',cambioFS:0,rateio:'peso',vmerc:0,vmercManual:false,frete:3200,seguro:150,adicoes:2,icms:20,icmsReg:'integral',icmsPauta:0,dias:20,c20:0,c40:1,imo:false,cbm:0,pbruto:0,bls:1,honor:HONOR_PADRAO,obsExtra:''},
   itens:[{ref:'VE-2SS',desc:'Válvula esfera inox 2"',ncm:'8481.80.95',qtd:400,unit:38.5,total:15400,modo:'unit',peso:1800,ii:14.4,ipi:3.25,pis:2.1,cofins:9.65,ben:''},
          {ref:'BC-3CV',desc:'Bomba centrífuga 3 cv',ncm:'8413.70.80',qtd:25,unit:410,total:10250,modo:'unit',peso:1250,ii:14.4,ipi:0,pis:2.1,cofins:9.65,ben:''}],
   extras:[]};}
