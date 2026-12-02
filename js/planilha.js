@@ -11,7 +11,7 @@
     ['ncm', /(^|\b)(ncm|hs\s*code|h\.s\.?|hs\s*no|hscode|tariff|^hs$|codigo\s*hs)/],
     ['unit', /(unit\s*price|u\/?\s*price|price\s*\/?\s*(unit|pc|pcs|un|set)|preco\s*unit|valor\s*unit|vlr\s*unit|unit\s*value|unit\s*cost|^price|^unit$|^unitario|fob\s*unit|usd\s*\/\s*(pc|pcs|unit|set))/],
     ['total', /(total\s*(amount|price|value|usd|fob|cif)?|amount|valor\s*total|vlr\s*total|subtotal|^value$|^valor$|line\s*total|ext(ended)?\s*price)/],
-    ['qtd', /(^|\b)(q'?ty|qtd|qtde|quant|quantity|quantidade|pcs|^units?$|^sets?$|^nos?\.?$)/],
+    ['qtd', /(^|\b)(q'?ty|qtd|qtde|quant|quantity|quantidade|pcs|^units?$|^sets?$)/],
     ['ref', /(^|\b)(ref|reference|item\s*no|item\s*code|item\s*#|part\s*(no|number|#)|p\/n|^pn$|model|modelo|codigo|^cod|^code|sku|art\.?\s*no|article)/],
     ['desc', /(desc|description|descricao|product|produto|goods|mercadoria|commodity|name\s*of|item\s*name|^name$|^nome$|specification|especificacao|^item$|^items?$)/]
   ];
@@ -37,7 +37,13 @@
   }
   function mapear(labels) {
     const cols = {};
-    labels.forEach((c, j) => { const k = classificar(c); if (k && cols[k] == null) cols[k] = j; });
+    const fraco = {}; // "Item" sozinho costuma ser o número da linha: só vale como descrição se não houver outra
+    labels.forEach((c, j) => {
+      const k = classificar(c); if (!k) return;
+      if (k === 'desc' && /^items?$/i.test(String(c).trim())) { if (fraco.desc == null) fraco.desc = j; return; }
+      if (cols[k] == null) cols[k] = j;
+    });
+    if (cols.desc == null && fraco.desc != null) cols.desc = fraco.desc;
     return cols;
   }
   const PRINC = ['desc', 'qtd', 'unit', 'total', 'ref', 'ncm', 'peso'];

@@ -293,9 +293,9 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
   <section class="card" id="sec02">
     <h2><span class="step">02</span>Dados da carga</h2>
     <div class="imp" id="impBox">
-      <div class="row"><div><b>Importar proforma ou fatura</b><p class="hint">Excel (xlsx/xls) ou CSV. O Simula encontra as colunas (ref., descrição, NCM, quantidade, valores e peso) e você confere antes de aplicar. Proforma em PDF ou imagem: digite os itens na tabela. Alíquotas não vêm da proforma.</p></div>
+      <div class="row"><div><b>Importar proforma ou fatura</b><p class="hint">PDF, Excel (xlsx/xls), CSV ou foto. O Simula encontra as colunas (ref., descrição, NCM, quantidade, valores e peso) e você confere antes de aplicar. PDF escaneado ou foto é lido pela IA, dentro do limite mensal. Alíquotas não vêm da proforma.</p></div>
       <div class="g" style="display:flex;gap:8px;flex-wrap:wrap"><button id="btnImp" class="primary">Selecionar arquivo</button><button id="btnImpStop" hidden>Parar</button></div></div>
-      <input id="impFile" type="file" accept=".xlsx,.xls,.csv" hidden>
+      <input id="impFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.png,.jpg,.jpeg,.webp" hidden>
       <div id="impStatus" class="hint" aria-live="polite">Ou arraste o arquivo para esta área.</div>
       <div class="prog" id="impProg" hidden><i></i></div>
       <div id="impPrev" hidden></div>
@@ -377,6 +377,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
 <script src="js/config.js"></script>
 <script src="js/plataforma.js"></script>
 <script src="js/planilha.js"></script>
+<script src="js/leitorpdf.js"></script>
 <script src="js/usuarios.js"></script>
 <script>
 (function(){
@@ -1027,18 +1028,22 @@ async function lerArquivo(file){
 }
 function dividir(txt,max){const out=[];const linhas=txt.split('\n');let a='';linhas.forEach(l=>{if(a&&(a+l).length>max){out.push(a);a='';}a+=l+'\n';});if(a)out.push(a);return out;}
 async function importarPlanilha(file){
-  if(!/\.(xlsx|xls|csv)$/i.test(file.name)){impStatus('Aqui o Simula lê proformas em Excel ou CSV. Para PDF ou imagem, digite os itens na tabela abaixo.',null);$('impFile').value='';return;}
+  const ehPlan=/\.(xlsx|xls|csv)$/i.test(file.name),ehDoc=/\.(pdf|png|jpe?g|webp)$/i.test(file.name);
+  if(!ehPlan&&!ehDoc){impStatus('O Simula lê proformas em PDF, Excel, CSV ou foto (PNG/JPG).',null);$('impFile').value='';return;}
   $('impPrev').hidden=true;$('btnImp').disabled=true;
   try{
-    impStatus(`Lendo ${file.name}...`,30);
-    const r=await window.lerPlanilhaLocal(file);
+    impStatus(`Lendo ${file.name}...`,20);
+    const r=ehPlan?await window.lerPlanilhaLocal(file):await window.lerDocumentoLocal(file,t=>impStatus(t,50));
     const res={fatura:r.fatura||'',exportador:r.exportador||'',moeda:r.moeda||'',incoterm:r.incoterm||'',total_fatura:nimp(r.total_fatura)||0,itens:[]};
     (r.itens||[]).forEach(x=>{const qtd=nimp(x.qtd),unit=nimp(x.unit),tot=nimp(x.total);
       res.itens.push({...novoItem(),ref:String(x.ref||''),desc:String(x.desc||''),ncm:fmtNCM(x.ncm||''),qtd,unit,total:tot||r2(qtd*unit),modo:tot?'total':'unit',peso:nimp(x.peso)});});
     res.itens.forEach(it=>{if(it.qtd&&it.unit&&Math.abs(it.qtd*it.unit-it.total)>Math.max(.02,it.total*.005))it._dif=1;if(it.modo==='total'&&it.qtd)it.unit=it.total/it.qtd;});
-    IMP={...res,arquivo:file,aviso:res.itens.length?'':'Não encontrei a linha de títulos das colunas (descrição, quantidade, valor). Confira a planilha ou digite os itens.'};
-    mostrarPrevia();impStatus(res.itens.length?'Leitura concluída. Confira e aplique.':'Nenhum item encontrado nesta planilha.',null);
-  }catch(e){impStatus('Não foi possível ler a planilha. Confira se o arquivo abre no Excel ou digite os itens.',null);}
+    const avisos=(r.avisos||[]).slice();
+    if(!res.itens.length&&!avisos.length)avisos.push(ehPlan?'Não encontrei a linha de títulos das colunas (descrição, quantidade, valor). Confira a planilha ou digite os itens.':'Nenhum item encontrado no documento. Confira o arquivo ou digite os itens.');
+    IMP={...res,arquivo:file,aviso:avisos.join(' ')};
+    const ia=r.ia&&r.ia.paginas?` Leitura por IA: ${r.ia.paginas} página(s), cerca de US$ ${r.ia.custo.toFixed(2).replace('.',',')}.`:'';
+    mostrarPrevia();impStatus((res.itens.length?'Leitura concluída. Confira e aplique.':'Nenhum item encontrado.')+ia,null);
+  }catch(e){impStatus((e&&e.message&&!ehPlan)?e.message:'Não foi possível ler a planilha. Confira se o arquivo abre no Excel ou digite os itens.',null);}
   finally{$('btnImp').disabled=false;$('impFile').value='';}
 }
 async function importar(file){
