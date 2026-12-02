@@ -82,6 +82,7 @@
           <div class="acoes"><button class="primary" id="uAdd">Liberar acesso</button><span class="dica">A pessoa troca a senha no primeiro acesso. Se o e-mail já tiver login em outro sistema da Ágil, a senha dele não muda.</span></div>
         </div>
         <div class="bloco"><h3>Usuários</h3><div class="tbl lista"><p class="dica">Carregando…</p></div><div class="sen" id="uSenBox" hidden></div></div>
+        <div class="bloco" id="iaBloco"><h3>Leitura por IA de proforma escaneada</h3><p class="dica">Carregando…</p></div>
       </div>`;
       document.body.appendChild(p);
       const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -123,6 +124,41 @@
     }
     p.hidden = false;
     try { await carregar(); pintar(); } catch (er) { $('#usrPainel .lista').innerHTML = `<p class="dica">${esc(er.message)}</p>`; }
+    cartaoIA();
+  }
+
+  async function cartaoIA() {
+    const el = $('#iaBloco'); if (!el) return;
+    const sb = window.SB;
+    const st = window.SimulaIA ? await window.SimulaIA.status() : {};
+    const ini = new Date(); ini.setDate(1); ini.setHours(0, 0, 0, 0);
+    const [{ data: c }, { data: usos, error: eU }] = await Promise.all([
+      sb.from('simula_config').select('valor').eq('chave', 'leitura_ia').maybeSingle(),
+      sb.from('simula_ia_uso').select('criado_em,usuario,arquivo,pagina,custo_usd,ok,erro').gte('criado_em', ini.toISOString()).order('criado_em', { ascending: false }).limit(200)
+    ]);
+    if (eU) { el.innerHTML = '<h3>Leitura por IA de proforma escaneada</h3><p class="dica">Não foi possível carregar o controle de gasto.</p>'; return; }
+    const cfg = Object.assign({ ativa: true, limite_mensal_usd: 5, modelo: 'claude-sonnet-5-5' }, (c && c.valor) || {});
+    const gasto = (usos || []).reduce((a, u) => a + Number(u.custo_usd || 0), 0), pags = (usos || []).filter(u => u.ok).length;
+    const pct = cfg.limite_mensal_usd ? Math.min(100, gasto / cfg.limite_mensal_usd * 100) : 0;
+    el.innerHTML = `<h3>Leitura por IA de proforma escaneada</h3>
+      <p class="dica">PDF com texto e planilha são lidos de graça no navegador. Só a página escaneada ou a foto vai para a IA (Claude, da Anthropic). Custo médio: cerca de US$ 0,05 por página com o modelo Sonnet. Ao atingir o limite, a pessoa digita os itens até o mês virar ou o limite subir.</p>
+      <p class="dica" style="margin-top:6px">${st.configurada ? '✓ Chave da API configurada no servidor (a mesma do Ágil Confere).' : '⚠ A chave da API da Anthropic não está configurada no servidor. Enquanto isso, documento escaneado precisa ser digitado.'}</p>
+      <div class="linha" style="margin-top:10px">
+        <label class="f"><span>Leitura por IA</span><select id="iaAt"><option value="1" ${cfg.ativa ? 'selected' : ''}>Ligada</option><option value="0" ${cfg.ativa ? '' : 'selected'}>Desligada</option></select></label>
+        <label class="f"><span>Limite por mês (US$)</span><input id="iaLim" type="number" min="0" step="1" value="${esc(cfg.limite_mensal_usd)}"></label>
+        <label class="f"><span>Modelo</span><select id="iaMod"><option value="claude-sonnet-5-5" ${cfg.modelo === 'claude-sonnet-5-5' ? 'selected' : ''}>Sonnet 5.5 (recomendado)</option><option value="claude-haiku-5-5" ${cfg.modelo === 'claude-haiku-5-5' ? 'selected' : ''}>Haiku 5.5 (mais barato, menos preciso)</option></select></label>
+        <label class="f"><span>&nbsp;</span><button class="primary" id="iaSalvar">Salvar</button></label>
+      </div>
+      <div style="margin-top:12px"><b>Este mês:</b> US$ ${gasto.toFixed(2).replace('.', ',')} de US$ ${Number(cfg.limite_mensal_usd).toFixed(2).replace('.', ',')} · ${pags} página(s) lida(s)
+        <div style="height:8px;background:var(--line,#dde3ea);border-radius:4px;margin-top:5px"><div style="height:8px;width:${pct}%;background:${pct > 85 ? '#c0392b' : 'var(--ok,#22703a)'};border-radius:4px"></div></div></div>
+      ${(usos || []).length ? `<details style="margin-top:10px"><summary class="dica">Últimas leituras</summary><div class="tbl"><table><thead><tr><th>Quando</th><th>Usuário</th><th>Arquivo</th><th>Pág.</th><th>US$</th><th></th></tr></thead><tbody>${usos.slice(0, 50).map(u => `<tr><td class="dt">${esc(quando(u.criado_em))}</td><td>${esc(u.usuario)}</td><td>${esc(u.arquivo || '')}</td><td>${esc(u.pagina || '')}</td><td>${Number(u.custo_usd || 0).toFixed(3).replace('.', ',')}</td><td>${u.ok ? '' : esc('Erro: ' + (u.erro || ''))}</td></tr>`).join('')}</tbody></table></div></details>` : ''}`;
+    $('#iaSalvar').onclick = async () => {
+      const lim = Number($('#iaLim').value);
+      if (!(lim >= 0)) { aviso('Informe um limite válido.', true); return; }
+      const { error } = await sb.from('simula_config').upsert({ chave: 'leitura_ia', valor: { ativa: $('#iaAt').value === '1', limite_mensal_usd: lim, modelo: $('#iaMod').value }, atualizado_por: EU.email, atualizado_em: new Date().toISOString() });
+      if (error) { aviso(error.message, true); return; }
+      aviso('Configuração da leitura por IA salva.'); cartaoIA();
+    };
   }
   function fechar() { const p = $('#usrPainel'); if (p) p.hidden = true; }
 
