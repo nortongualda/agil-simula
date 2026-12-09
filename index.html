@@ -686,6 +686,12 @@ function confirmar(html,ok,cancel='Cancelar'){if(confirmAberto)confirmAberto(fal
     b.hidden=false;const fim=v=>{if(confirmAberto!==fim)return;confirmAberto=null;b.hidden=true;b.innerHTML='';res(v);};confirmAberto=fim;
     $('cfOk').onclick=()=>fim(true);$('cfNo').onclick=()=>fim(false);setTimeout(()=>{const o=$('cfOk');if(o)o.focus();},0);});}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&confirmAberto)confirmAberto(false);});
+/* Pergunta com várias saídas: devolve o índice do botão escolhido, ou null se cancelar (Esc ou "Cancelar"). */
+function escolher(html,botoes){if(confirmAberto)confirmAberto(false);
+  return new Promise(res=>{const b=$('confirmBox');
+    b.innerHTML=`${html}<div class="row">${botoes.map((t,i)=>`<button${i?'':' class="primary"'} data-esc="${i}">${esc(t)}</button>`).join('')}<button data-esc="-1">Cancelar</button></div>`;
+    b.hidden=false;const fim=v=>{if(confirmAberto!==fim)return;confirmAberto=null;b.hidden=true;b.innerHTML='';res(v===false||v<0?null:v);};confirmAberto=fim;
+    b.querySelectorAll('[data-esc]').forEach(x=>x.onclick=()=>fim(+x.dataset.esc));setTimeout(()=>{const o=b.querySelector('[data-esc="0"]');if(o)o.focus();},0);});}
 const temConteudo=()=>!!(String(S.g.cliente||'').trim()||S.itens.some(it=>it.desc||it.ref||it.total||it.unit));
 async function descartarOk(acao){if(S.exemplo||!S.meta.alterado||!temConteudo())return true;
   return confirmar(`<p><b>Há alterações não salvas${S.meta.codigo?` em ${esc(refVer(S.meta.codigo,S.meta.versao))}`:' neste estudo'}.</b></p><p>Se continuar, elas serão descartadas. Para guardá-las, cancele e clique em "Salvar versão".</p>`,acao||'Descartar e continuar');}
@@ -816,9 +822,16 @@ async function salvarVersao(){
   if(S.exemplo){toast('Inicie um novo estudo para salvar. Os dados de exemplo não entram no histórico.');return false;}
   if(!String(S.g.cliente||'').trim()){toast('Informe o cliente antes de salvar.');$('g_cliente').focus();return false;}
   pintarJa();
-  const novo=!S.meta.id,ant={...S.meta};let serverV=0,codServ=null;
-  if(!novo){try{const sn=await db.doc('estudos/'+S.meta.id).get();if(sn.exists){const d=sn.data();serverV=+d.versao||0;codServ=d.codigo||null;}}
-    catch(e){const ex=ESTUDOS.find(z=>z.id===S.meta.id);if(ex){serverV=+ex.versao||0;codServ=ex.codigo;}}}
+  let novo=!S.meta.id;const ant={...S.meta};let serverV=0,codServ=null,cliServ='';
+  if(!novo){try{const sn=await db.doc('estudos/'+S.meta.id).get();if(sn.exists){const d=sn.data();serverV=+d.versao||0;codServ=d.codigo||null;cliServ=d.cliente||'';}}
+    catch(e){const ex=ESTUDOS.find(z=>z.id===S.meta.id);if(ex){serverV=+ex.versao||0;codServ=ex.codigo;cliServ=ex.cliente||'';}}}
+  /* A referência leva a sigla do cliente: se o cliente mudou, o certo é um estudo novo, com referência própria. */
+  const codAtual=codServ||S.meta.codigo||'';
+  if(!novo&&codAtual&&String(cliServ).trim()&&siglaCli(cliServ)!==siglaCli(S.g.cliente)){
+    const r=await escolher(`<p><b>O cliente mudou de ${esc(cliServ)} para ${esc(S.g.cliente)}.</b></p><p>A referência ${esc(codAtual)} é do estudo de ${esc(cliServ)}. Para o PDF sair com a referência do novo cliente, salve como um estudo novo. O estudo de ${esc(cliServ)} continua no histórico como está.</p>`,
+      ['Salvar como novo estudo',`Manter ${codAtual}`]);
+    if(r==null)return false;
+    if(r===0){const m=metaVazia();S.meta={...m};novo=true;serverV=0;codServ=null;}}
   try{
     if(novo){S.meta.codigo=await gerarCodigo();S.meta.id=gerarId();S.meta.criadoEm=Date.now();}
     else if(codServ)S.meta.codigo=codServ;
