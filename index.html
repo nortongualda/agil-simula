@@ -52,13 +52,9 @@ button.primary:hover{background:var(--orange-d);border-color:var(--orange-d)}
 button.danger{border-color:var(--warn);color:var(--warn)}
 button.link{border:none;background:none;color:var(--accent);padding:2px 4px;font-size:13px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent-2);outline-offset:1px}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;box-shadow:0 2px 10px rgba(14,45,71,.08)}
-.bar div{display:flex;gap:8px;align-items:baseline}
-.bar span{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.bar b{font-size:18px;font-variant-numeric:tabular-nums}
 .banner{border:1px solid var(--warn);background:var(--warn-soft);color:var(--warn);padding:10px 14px;border-radius:6px;font-weight:700}
 .banner.info{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:400}
-section.card{scroll-margin-top:76px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+section.card{scroll-margin-top:calc(var(--topo,72px) + 14px);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
 section.card>h2{font-weight:700;font-size:21px;margin:0;display:flex;gap:12px;align-items:center;color:var(--ink)}
 .step{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 8px;border-radius:8px;background:var(--brand);color:var(--on-brand);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;border-bottom:3px solid var(--orange)}
 .hint{color:var(--muted);font-size:13px;margin:0}
@@ -141,6 +137,59 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
 .chip.old{background:#e3f0fc;color:#0e2d47}
 @media (max-width:640px){.extra{grid-template-columns:1fr 110px 36px}.brandband img{height:58px}.doc{text-align:left}.doc .meta{justify-content:flex-start}.doc h1{font-size:20px}}
 
+/* ===== barra superior do estudo aberto (mesmo azul do menu) ===== */
+.topo{position:sticky;top:0;z-index:15;background:#0C2B44;color:#fff;border-bottom:1px solid rgba(255,255,255,.12);padding-top:env(safe-area-inset-top,0px)}
+.topo .tin{max-width:1180px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between}
+.topo .tid{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:300px}
+.topo .tref{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.topo #chCodigo{background:none;color:#fff;padding:0;font-size:15px;font-variant-numeric:tabular-nums}
+.topo .chip{font-size:11.5px;padding:2px 8px}
+.topo .chip.old{background:#e3f0fc;color:#0e2d47}
+.topo .tcli{font-size:12.5px;color:#b9cde0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo .ttot{display:flex;gap:20px}
+.topo .ttot div{display:flex;flex-direction:column;line-height:1.25}
+.topo .ttot span{font-size:11px;color:#b9cde0;font-weight:700}
+.topo .ttot b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.topo .tacts{display:flex;gap:6px}
+.topo .tacts button{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid rgba(255,255,255,.26);color:#fff;padding:7px 11px;font-size:13.5px;white-space:nowrap}
+.topo .tacts button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.topo .tacts button:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.5)}
+.topo .tacts button.sal{background:#48A5EF;border-color:#48A5EF;color:#06182a}
+.topo .tacts button.sal:hover{background:#6cb7f3;border-color:#6cb7f3}
+.topo .tacts button:disabled{opacity:.5}
+/* ===== quadro de NCMs e aplicação em lote ===== */
+#ncmTab input.num{width:78px;padding:6px 7px}
+#ncmTab input.icms{width:78px}
+#ncmTab td{white-space:nowrap;padding:6px 8px}
+#ncmTab th{padding:8px}
+#ncmTab th.n{text-align:right}
+#ncmTab td.n{text-align:right}
+#ncmTab td.bn{white-space:normal;min-width:110px;max-width:240px}
+#ncmTab tr.nota td{white-space:normal;background:var(--warn-soft);font-size:13px;padding:7px 10px}
+#ncmTab tr.nota.info td{background:var(--accent-soft)}
+#ncmTab tr.nota .g{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#ncmTab tr.nota button{padding:4px 10px;font-size:13px}
+.lote{position:sticky;top:var(--topo,72px);z-index:6;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.lote.on{border-color:var(--accent-2);background:var(--accent-soft)}
+.lote #filtro{width:190px;flex:0 1 190px}
+.lote .sep{flex:1 1 auto}
+.lote b{font-size:14px;white-space:nowrap}
+.lote label{display:flex;gap:7px;align-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.lote label input{font-weight:400}
+.lote #loteNcm{width:122px}.lote #loteBen{width:130px}
+.lote .err{flex-basis:100%;color:var(--warn);font-size:13px;font-weight:700}
+.lote .err:empty{display:none}
+button.azul{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.azul:hover{filter:brightness(1.08)}
+#itens td.ck,#itens th.ck{width:34px;text-align:center;padding:4px}
+#itens td.ck input,#itens th.ck input{width:17px;height:17px;margin:0;vertical-align:middle;accent-color:var(--accent);cursor:pointer}
+#itens td{padding:4px 2px}#itens th{padding:8px 6px}
+#itens input[data-f=ref]{min-width:78px}#itens input[data-f=desc]{min-width:165px}#itens input[data-f=ncm]{min-width:96px}#itens input[data-f=ben]{min-width:104px}
+#itens input[data-f=qtd]{min-width:66px}#itens input[data-f=unit],#itens input[data-f=peso]{min-width:78px}#itens input[data-f=total]{min-width:88px}
+#itens tr.sel td{background:var(--accent-soft)}
+#itens td.al{color:var(--muted);font-size:12.5px;white-space:nowrap;padding:4px 6px}
+#itens td.al.zero{color:var(--warn);font-weight:700}
+
 /* ===== menu lateral (padrão Ágil Desk) ===== */
 .nav{position:fixed;left:0;top:0;bottom:0;width:236px;background:#0C2B44;color:#fff;display:flex;flex-direction:column;z-index:20;overflow-y:auto;padding-top:env(safe-area-inset-top,0px)}
 .nav .brand{padding:22px 20px 20px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:12px}
@@ -167,12 +216,6 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
 .pmain{margin-left:236px;min-width:0}
 .pghead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
 .pghead h1{margin:0;font-size:22px;color:var(--ink);font-weight:700}
-.pghead .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pghead .chip{background:var(--accent-soft);color:var(--ink);font-size:13px;padding:4px 11px}
-.pghead .chip.dirty{background:var(--warn-soft);color:var(--warn)}
-.pghead .chip.ok{background:var(--ok-soft);color:var(--ok)}
-.pghead .chip.old{background:var(--accent-soft);color:var(--accent)}
-#chCodigo{font-variant-numeric:tabular-nums;background:var(--brand);color:var(--on-brand)}
 /* ===== formulário em duas colunas simétricas ===== */
 .form2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .form2>.fcol{display:flex;flex-direction:column;min-width:0}
@@ -199,7 +242,13 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
  .nav .menu button[data-go],.nav .gs{display:none}
  .nav .st{padding:0 16px 14px;border-top:none}
  .nav #navSt{display:none}
+ .nav .menu button#btnHist{display:flex}
  .pmain{margin-left:0}
+ .topo .tin{padding-top:8px;padding-bottom:8px;gap:6px 14px}
+ .topo .tid{max-width:100%}
+ .topo .ttot b{font-size:15px}
+ .topo .tacts{width:100%;overflow-x:auto;padding-bottom:2px}
+ .lote{position:static}
  .fr{grid-template-columns:1fr;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -209,20 +258,14 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
 <aside class="nav">
   <div class="brand"><img src="assets/simbolo-branco.png" alt="Ágil Aduaneira"><div class="appw"><div class="app">Ágil<i>|</i>Simula</div><span class="badge">Estudo de Viabilidade</span></div></div>
   <nav class="menu" aria-label="Menu">
-    <div class="grp">Ações</div>
-    <button id="btnSalvar" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Salvar versão</button>
-    <button id="btnPDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>Exportar PDF</button>
-    <button id="btnXLS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></svg>Exportar Excel</button>
-    <button id="btnCopiar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h4"/></svg>Copiar resumo</button>
+    <div class="grp">Estudos</div>
+    <button id="btnNovo" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo estudo</button>
+    <button data-go="secHist" id="btnHist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>Estudos salvos</button>
     <div class="grp gs">Seções</div>
     <button data-go="sec01"><b class="sn">01</b>Dados gerais</button>
     <button data-go="sec02"><b class="sn">02</b>Dados da carga</button>
     <button data-go="sec03"><b class="sn">03</b>Despesas locais</button>
     <button data-go="sec04"><b class="sn">04</b>Resultado</button>
-    <button data-go="secHist" id="btnHist"><b class="sn">05</b>Histórico</button>
-    <div class="grp">Estudos</div>
-    <button id="btnDup" title="Cria um novo estudo a partir deste, com nova referência"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M14.5 12v5M12 14.5h5M15 9V4H4v11h5"/></svg>Duplicar estudo</button>
-    <button id="btnNovo" class="danger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo estudo</button>
     <div class="grp" id="grpConfig" hidden>Configurações</div>
     <button id="btnUsuarios" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Usuários</button>
   </nav>
@@ -230,15 +273,20 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
 </aside>
 
 <main class="pmain">
+<div class="topo" id="topo" role="region" aria-label="Estudo aberto"><div class="tin">
+  <div class="tid"><div class="tref"><span class="chip" id="chCodigo">Estudo não salvo</span><span class="chip" id="chStatus"></span></div><div class="tcli" id="topCli"></div></div>
+  <div class="ttot" aria-live="polite"><div><span>Total da operação</span><b id="barTotal">R$ 0,00</b></div><div><span>Tributos</span><b id="barTrib">R$ 0,00</b></div></div>
+  <div class="tacts">
+    <button id="btnSalvar" class="sal" title="Salvar uma nova versão deste estudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Salvar versão</button>
+    <button id="btnPDF" title="Exportar PDF" aria-label="Exportar PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>PDF</button>
+    <button id="btnXLS" title="Exportar Excel" aria-label="Exportar Excel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></svg>Excel</button>
+    <button id="btnCopiar" title="Copiar o resumo em texto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h4"/></svg>Copiar resumo</button>
+    <button id="btnDup" title="Cria um novo estudo a partir deste, com nova referência" aria-label="Duplicar estudo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M14.5 12v5M12 14.5h5M15 9V4H4v11h5"/></svg>Duplicar</button>
+  </div>
+</div></div>
 <div class="inner wrap">
   <div class="pghead">
     <h1>Estudo de Viabilidade de Importação</h1>
-    <div class="meta"><span class="chip" id="chCodigo">Estudo não salvo</span><span class="chip" id="chStatus"></span></div>
-  </div>
-
-  <div class="bar" aria-live="polite">
-    <div><span>Total da operação</span><b id="barTotal">R$ 0,00</b></div>
-    <div><span>Tributos</span><b id="barTrib">R$ 0,00</b></div>
   </div>
 
   <details id="pendBox" class="pend" hidden><summary id="pendTit"></summary><ul id="pendList"></ul></details>
@@ -303,9 +351,24 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
       <div class="anexos" id="anexos"></div>
       <div class="confirm" id="anexoConf" hidden></div>
     </div>
-    <p class="hint">Informe o valor unitário ou o total; o outro é calculado. Alíquotas em %, já com o benefício aplicado (Ex-tarifário, Mercosul etc.).</p>
+    <div class="ncmbox" id="boxNcm"><h3>NCMs e alíquotas</h3>
+      <p class="hint">Preencha uma vez por NCM: vale para todos os itens dela. Alíquotas em %, já com o benefício aplicado (Ex-tarifário, Mercosul etc.). Se só parte dos itens tem benefício, informe o benefício nesses itens e eles viram uma linha à parte. No ICMS, "Padrão" ou em branco segue os dados gerais.</p>
+      <div class="tbl"><table id="ncmTab"><thead><tr><th>NCM</th><th>Benefício</th><th>Itens</th><th class="n">II %</th><th class="n">IPI %</th><th class="n">PIS %</th><th class="n">COFINS %</th><th>Regime ICMS</th><th class="n">ICMS</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="lote" id="lote">
+      <input id="filtro" type="search" placeholder="Filtrar itens" aria-label="Filtrar itens por descrição, referência, NCM ou benefício">
+      <b id="loteN" aria-live="polite">Nenhum item selecionado</b>
+      <span class="sep"></span>
+      <label>NCM <input id="loteNcm" list="ncmSug" placeholder="0000.00.00" autocomplete="off" aria-describedby="loteErr"></label>
+      <label>Benefício <input id="loteBen" placeholder="Opcional" autocomplete="off"></label>
+      <button id="btnLote" class="azul">Aplicar aos selecionados</button>
+      <button id="btnLoteDes" class="link" hidden>Desfazer</button>
+      <div class="err" id="loteErr" aria-live="polite"></div>
+      <datalist id="ncmSug"></datalist>
+    </div>
+    <p class="hint">Marque os itens (ou todos, no topo da lista), informe a NCM e aplique. Com Shift você marca um intervalo. No valor, informe o unitário ou o total; o outro é calculado.</p>
     <div class="tbl"><table id="itens">
-      <thead><tr><th>#</th><th>Ref.</th><th>Descrição</th><th>NCM</th><th>Qtd.</th><th>Valor unit.</th><th>Valor total</th><th>Peso líq. kg</th><th>II %</th><th>IPI %</th><th>PIS %</th><th>COFINS %</th><th>Benefício</th><th></th></tr></thead>
+      <thead><tr><th class="ck"><input type="checkbox" id="selTodos" aria-label="Selecionar todos os itens"></th><th>#</th><th>Ref.</th><th>Descrição</th><th>NCM</th><th>Qtd.</th><th>Valor unit.</th><th>Valor total</th><th>Peso líq. kg</th><th>Benefício</th><th title="II / IPI / PIS / COFINS, conforme o quadro de NCMs">Alíquotas %</th><th></th></tr></thead>
       <tbody></tbody>
     </table></div>
     <div class="row"><button id="btnAddItem">Adicionar item</button><span class="hint" id="cargaTot"></span></div>
@@ -339,7 +402,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
       <div><h3>Composição do custo</h3><div class="list" id="lComp"></div></div>
     </div>
     <div class="ncmbox"><h3>Classificação fiscal e alíquotas</h3>
-      <p class="hint">NCMs da operação e as alíquotas aplicadas no cálculo. O regime e a alíquota do ICMS podem ser ajustados por NCM (adição): em "Padrão" ou em branco, vale o que está nos dados gerais.</p>
+      <p class="hint">NCMs da operação e as alíquotas aplicadas no cálculo. Para alterar, use o quadro "NCMs e alíquotas" em Dados da carga.</p>
       <div class="tbl"><table class="res" id="resNcm"><thead><tr><th>NCM</th><th>Benefício</th><th class="n">II</th><th class="n">IPI</th><th class="n">PIS</th><th class="n">COFINS</th><th>Regime ICMS</th><th class="n">ICMS</th></tr></thead><tbody></tbody></table></div>
     </div>
     <div><h3>Custo por item (rateado)</h3>
@@ -350,7 +413,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
   </section>
 
   <section class="card" id="secHist">
-    <h2><span class="step">05</span>Histórico</h2>
+    <h2><span class="step"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg></span>Estudos salvos</h2>
     <p class="hint">Cada versão salva e cada exportação ficam registradas com data, hora e usuário. Abra qualquer versão para conferir ou continuar a partir dela.</p>
     <div class="tabs" role="tablist">
       <button role="tab" id="tabEst" aria-selected="true">Estudos salvos</button>
@@ -465,24 +528,153 @@ document.addEventListener('change',e=>{const el=e.target;if(!(el instanceof HTML
   if(el.value.trim()==='')return;const dec=el.dataset.f==='total'||el.dataset.xf==='valor'||el.dataset.g==='honor'?2:4;el.value=fmtIn(num(el.value),dec);});
 
 /* ---------- itens ---------- */
-const CAMPOS=[['ref','w-ref',0],['desc','w-desc',0],['ncm','w-ncm',0],['qtd','w-n',1],['unit','w-n',1],['total','w-n',1],['peso','w-n',1],['ii','w-p',1],['ipi','w-p',1],['pis','w-p',1],['cofins','w-p',1],['ben','w-ben',0]];
+const CAMPOS=[['ref','w-ref',0],['desc','w-desc',0],['ncm','w-ncm',0],['qtd','w-n',1],['unit','w-n',1],['total','w-n',1],['peso','w-n',1],['ben','w-ben',0]];
+/* itens marcados para aplicação em lote (guarda o próprio item, então remover ou importar linhas não troca a seleção) */
+const SEL=new Set();let selUlt=null,UNDO=null;
 function renderItens(){
-  $('itens').tBodies[0].innerHTML=S.itens.map((it,i)=>`<tr><td class="ix">${i+1}</td>${CAMPOS.map(([f,w,n])=>`<td><input id="it_${i}_${f}" class="${w}${n?' num':''}" data-i="${i}" data-f="${f}" value="${esc(n?fmtIn(it[f]):it[f])}" aria-label="${f} item ${i+1}"></td>`).join('')}<td><button class="x" data-del="${i}" aria-label="Remover item ${i+1}">×</button></td></tr>`).join('');
+  $('itens').tBodies[0].innerHTML=S.itens.map((it,i)=>`<tr data-r="${i}"><td class="ck"><input type="checkbox" data-sel="${i}" aria-label="Selecionar item ${i+1}"></td><td class="ix">${i+1}</td>${CAMPOS.map(([f,w,n])=>`<td><input id="it_${i}_${f}" class="${w}${n?' num':''}" data-i="${i}" data-f="${f}" value="${esc(n?fmtIn(it[f]):it[f])}" aria-label="${f} item ${i+1}"></td>`).join('')}<td class="al" id="al_${i}"></td><td><button class="x" data-del="${i}" aria-label="Remover item ${i+1}">×</button></td></tr>`).join('');
+  aplicarFiltro();if(R)pintarAliqItens();
 }
 $('itens').addEventListener('input',e=>{
   const el=e.target;if(!el.dataset.f)return;
   const i=+el.dataset.i,it=S.itens[i],f=el.dataset.f;
-  it[f]=['ref','desc','ncm','ben'].includes(f)?el.value:num(el.value);
-  if(f==='ncm')it.ncm=el.value.trim();
+  if(f==='ncm'||f==='ben')return; /* aplicados ao sair do campo, junto com as alíquotas da NCM */
+  it[f]=['ref','desc'].includes(f)?el.value:num(el.value);
   if(f==='unit'){it.modo='unit';it.total=r2(it.qtd*it.unit);$(`it_${i}_total`).value=fmtIn(it.total,2);}
   if(f==='total'){it.modo='total';it.unit=it.qtd?it.total/it.qtd:0;$(`it_${i}_unit`).value=fmtIn(it.unit);}
   if(f==='qtd'){if(it.modo==='unit'){it.total=r2(it.qtd*it.unit);$(`it_${i}_total`).value=fmtIn(it.total,2);}else{it.unit=it.qtd?it.total/it.qtd:0;$(`it_${i}_unit`).value=fmtIn(it.unit);}}
   marcarAlterado();calcular();
 });
-$('itens').addEventListener('change',e=>{const el=e.target;if(el.dataset.f!=='ncm')return;const it=S.itens[+el.dataset.i];if(!it)return;
-  const f=fmtNCM(el.value);if(f!==it.ncm){it.ncm=f;calcular();}el.value=f;});
-$('itens').addEventListener('click',e=>{const d=e.target.dataset.del;if(d==null)return;S.itens.splice(+d,1);if(!S.itens.length)S.itens.push(novoItem());renderItens();marcarAlterado();calcular();});
-$('btnAddItem').onclick=()=>{S.itens.push(novoItem());renderItens();marcarAlterado();calcular();$(`it_${S.itens.length-1}_desc`).focus();};
+$('itens').addEventListener('change',e=>{const el=e.target;
+  if(el.dataset.f!=='ncm'&&el.dataset.f!=='ben')return;const it=S.itens[+el.dataset.i];if(!it)return;
+  const r=classificar([it],el.dataset.f==='ncm'?el.value:null,el.dataset.f==='ben'?el.value:null);el.value=it[el.dataset.f];
+  if(r.mudou){marcarAlterado();calcular();if(r.zerou)toast('NCM nova neste estudo: preencha as alíquotas no quadro de NCMs.');}});
+$('itens').addEventListener('click',e=>{
+  const c=e.target.dataset.sel;
+  if(c!=null){const i=+c,on=e.target.checked,de=e.shiftKey&&selUlt!=null&&selUlt<S.itens.length?Math.min(selUlt,i):i,ate=e.shiftKey&&selUlt!=null&&selUlt<S.itens.length?Math.max(selUlt,i):i;
+    for(let k=de;k<=ate;k++)if(visivel(k))on?SEL.add(S.itens[k]):SEL.delete(S.itens[k]);
+    selUlt=i;pintarSel();return;}
+  const d=e.target.dataset.del;if(d==null)return;SEL.delete(S.itens[+d]);S.itens.splice(+d,1);selUlt=null;if(!S.itens.length)S.itens.push(novoItem());renderItens();marcarAlterado();calcular();});
+$('btnAddItem').onclick=()=>{S.itens.push(novoItem());$('filtro').value='';renderItens();marcarAlterado();calcular();$(`it_${S.itens.length-1}_desc`).focus();};
+
+/* ---------- seleção, filtro e aplicação em lote ---------- */
+const semAcento=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const linhaItem=i=>$('itens').tBodies[0].rows[i];
+const visivel=i=>{const r=linhaItem(i);return !!r&&!r.hidden;};
+function aplicarFiltro(){const q=semAcento($('filtro').value).trim(),dg=q.replace(/\D/g,'');
+  S.itens.forEach((it,i)=>{const r=linhaItem(i);if(!r)return;
+    r.hidden=!!q&&!semAcento([it.ref,it.desc,it.ncm,it.ben].join(' ')).includes(q)&&!(dg.length>=4&&/^[\d.\s]+$/.test(q)&&String(it.ncm||'').replace(/\D/g,'').startsWith(dg));});
+  pintarSel();}
+function pintarSel(){let vis=0,visSel=0;
+  S.itens.forEach((it,i)=>{const r=linhaItem(i);if(!r)return;const on=SEL.has(it);r.classList.toggle('sel',on);r.cells[0].firstElementChild.checked=on;if(!r.hidden){vis++;if(on)visSel++;}});
+  const t=$('selTodos');t.checked=vis>0&&visSel===vis;t.indeterminate=visSel>0&&visSel<vis;
+  const n=SEL.size,fora=n-visSel;$('lote').classList.toggle('on',n>0);
+  $('loteN').textContent=n?`${n} ${n===1?'item selecionado':'itens selecionados'}${fora?` (${fora} fora do filtro)`:''}`:($('filtro').value.trim()?`${vis} de ${S.itens.length} itens`:'Nenhum item selecionado');
+  $('btnLote').textContent=n?`Aplicar a ${n} ${n===1?'item':'itens'}`:'Aplicar aos selecionados';}
+$('selTodos').addEventListener('change',e=>{const on=e.target.checked;S.itens.forEach((it,i)=>{if(visivel(i))on?SEL.add(it):SEL.delete(it);});selUlt=null;pintarSel();});
+$('filtro').addEventListener('input',aplicarFiltro);
+$('loteNcm').addEventListener('input',()=>{$('loteErr').textContent='';});
+$('loteBen').addEventListener('input',()=>{$('loteErr').textContent='';});
+function aplicarLote(){const n=$('loteNcm').value.trim(),b=$('loteBen').value.trim(),er=(t,f)=>{$('loteErr').textContent=t;if(f)$(f).focus();};
+  const its=S.itens.filter(it=>SEL.has(it));
+  if(!its.length)return er('Selecione ao menos um item da lista.');
+  if(!n&&!b)return er('Informe a NCM ou o benefício a aplicar.','loteNcm');
+  if(n&&n.replace(/\D/g,'').length!==8)return er('A NCM precisa ter 8 dígitos.','loteNcm');
+  const antes=its.map(it=>[it,Object.fromEntries(['ncm','ben',...CAMPOS_NCM].map(k=>[k,it[k]]))]);
+  const r=classificar(its,n||null,b||null);
+  if(!r.mudou){SEL.clear();pintarSel();toast('Os itens já estavam com essa classificação.');return;}
+  UNDO=antes;$('btnLoteDes').hidden=false;SEL.clear();selUlt=null;$('loteNcm').value='';$('loteBen').value='';$('loteErr').textContent='';
+  renderItens();marcarAlterado();calcular();pintarJa();
+  toast(`${n?`NCM ${fmtNCM(n)}`:'Benefício'} em ${its.length} ${its.length===1?'item':'itens'}.${its.some(it=>!temAliq(it))?' Preencha as alíquotas no quadro de NCMs.':''}`);}
+$('btnLote').onclick=aplicarLote;
+['loteNcm','loteBen'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();aplicarLote();}}));
+$('btnLoteDes').onclick=()=>{if(!UNDO)return;UNDO.forEach(([it,a])=>Object.assign(it,a));UNDO=null;$('btnLoteDes').hidden=true;renderItens();marcarAlterado();calcular();toast('Última aplicação desfeita.');};
+
+/* ---------- NCMs e alíquotas: a alíquota pertence à NCM (e ao benefício), não ao item ---------- */
+const ALIQ=['ii','ipi','pis','cofins'],CAMPOS_NCM=[...ALIQ,'icms','icmsReg','icmsPauta'];
+const chaveBen=b=>{const t=semAcento(b).trim().replace(/\s+/g,' ');return t==='integral'?'':t;};
+const chaveNcm=(n,b)=>fmtNCM(n)+'|'+chaveBen(b);
+const temAliq=it=>ALIQ.some(k=>+it[k]>0);
+const temDado=it=>!!(it.ncm||it.desc||it.ref||it.total||it.unit);
+/* item que já tem a NCM no estudo, de onde vêm as alíquotas */
+function doadorNcm(k,lista){const g=(lista||S.itens).filter(it=>it.ncm&&chaveNcm(it.ncm,it.ben)===k);return g.find(temAliq)||g[0]||null;}
+/* Troca NCM e/ou benefício. Se a classificação já existe no estudo, o item herda as alíquotas dela;
+   se é uma NCM nova no lugar de outra, as alíquotas antigas não servem e são zeradas. */
+function classificar(its,ncm,ben){const foto=S.itens.map(it=>({...it})),cache=new Map();let mudou=false,zerou=false;
+  its.forEach(it=>{const n=ncm==null?String(it.ncm||''):fmtNCM(ncm),b=ben==null?String(it.ben||''):String(ben).trim();
+    if(n===it.ncm&&b===it.ben)return;mudou=true;
+    const k=chaveNcm(n,b),antes=chaveNcm(it.ncm,it.ben),tinha=!!it.ncm,outraNcm=n!==it.ncm;it.ncm=n;it.ben=b;
+    if(k===antes)return;
+    if(!cache.has(k))cache.set(k,n?doadorNcm(k,foto):null);const d=cache.get(k);
+    if(d){if(temAliq(d)||!temAliq(it)||(tinha&&outraNcm))CAMPOS_NCM.forEach(c=>it[c]=d[c]);}
+    else if(tinha&&outraNcm){if(temAliq(it))zerou=true;ALIQ.forEach(c=>it[c]=0);it.icms=it.icmsReg=it.icmsPauta=null;}});
+  return {mudou,zerou};}
+const VARIOS=Symbol('varios');
+function gruposEd(){const m=new Map();
+  S.itens.forEach((it,i)=>{if(!temDado(it))return;const k=chaveNcm(it.ncm,it.ben);
+    if(!m.has(k))m.set(k,{k,ncm:it.ncm||'',ben:chaveBen(it.ben)?String(it.ben).trim():'',idx:[]});m.get(k).idx.push(i);});
+  const g=[...m.values()];
+  g.forEach(x=>{const its=x.idx.map(i=>S.itens[i]),un=f=>{const v=f(its[0]);return its.every(it=>f(it)===v)?v:VARIOS;};
+    ALIQ.forEach(f=>x[f]=un(it=>+it[f]||0));
+    x.icms=un(it=>it.icms==null||it.icms===''?null:+it.icms);x.icmsReg=un(it=>REG_OK(it.icmsReg)?it.icmsReg:null);x.icmsPauta=un(it=>it.icmsPauta==null||it.icmsPauta===''?null:+it.icmsPauta);
+    const c=new Map();its.forEach(it=>{const a=ALIQ.map(f=>+it[f]||0),q=a.join('|');if(!c.has(q))c.set(q,{a,n:0});c.get(q).n++;});
+    x.combos=[...c.values()].sort((a,b)=>b.n-a.n);x.zero=x.combos.length===1&&!x.combos[0].a.some(v=>v>0);});
+  return g.sort((a,b)=>(!a.ncm)-(!b.ncm));}
+const txtAliq=a=>ALIQ.map((f,i)=>`${f.toUpperCase()} ${fmt(a[i],2)}`).join(' · ');
+let NG=[],ncmHtml=null,ncmPend=false,ponteiro=false;
+function pintarNcm(saiu){
+  if(ponteiro){ncmPend=true;return;} /* não troca a tabela no meio de um clique */
+  const at=document.activeElement;if(saiu!==true&&at&&at.tagName==='INPUT'&&$('ncmTab').contains(at))return; /* nem durante a digitação */
+  ncmPend=false;NG=gruposEd();
+  const h=NG.length?NG.map((x,j)=>{const n=x.idx.length,nit=`${n} ${n===1?'item':'itens'}`,cab=`<td class="ncm">${x.ncm?esc(x.ncm):'<span class="tag warn">Sem NCM</span>'}</td><td class="bn">${x.ben?esc(x.ben):'<span class="hint">Integral</span>'}</td><td><button class="link" data-nsel="${j}" title="Selecionar estes itens na lista">${nit}</button></td>`;
+    if(!x.ncm&&x.zero)return `<tr>${cab}<td colspan="6" style="white-space:normal"><span class="hint">Clique em "${nit}" para selecionar, informe a NCM e aplique.</span></td></tr>`;
+    const nn=esc(x.ncm||'sem NCM'),al=ALIQ.map(f=>`<td class="n"><input id="nc_${j}_${f}" class="num" data-nj="${j}" data-nf="${f}" value="${x[f]===VARIOS?'':esc(fmtIn(x[f]))}"${x[f]===VARIOS?' placeholder="vários"':''} aria-label="${f.toUpperCase()} % da NCM ${nn}"></td>`).join('');
+    const rg=x.icmsReg===VARIOS?VARIOS:(x.icmsReg||regIcms());
+    const sel=`<select id="nc_${j}_reg" class="regsel" data-nreg="${j}" aria-label="Regime do ICMS da NCM ${nn}">${x.icmsReg===VARIOS?'<option value="?" selected disabled>Vários</option>':''}<option value="">Padrão (${esc(REG_ICMS[regIcms()])})</option>${REG_LISTA.map(r=>`<option value="${r}"${x.icmsReg===r?' selected':''}>${REG_ICMS[r]}</option>`).join('')}</select>`;
+    const cx=(f,pad)=>`<input id="nc_${j}_${f}" class="num icms" data-nj="${j}" data-nf="${f}" value="${x[f]===VARIOS||x[f]==null?'':esc(fmtIn(x[f],2))}" placeholder="${x[f]===VARIOS?'vários':esc(fmtIn(pad,2))}" aria-label="${f==='icms'?'ICMS %':'Pauta do ICMS em R$ por kg'} da NCM ${nn}">`;
+    const ic=rg===VARIOS?'<span class="hint">vários</span>':zeroReg(rg)?`<span class="tag">${esc(REG_ICMS[rg])}</span>`:rg==='pauta'?`R$ ${cx('icmsPauta',S.g.icmsPauta||0)} /kg`:`${cx('icms',S.g.icms||0)} %`;
+    let nota='';
+    if(x.combos.length>1){const op=x.combos.map((c,ci)=>({...c,ci})).filter(c=>c.a.some(v=>v>0)).slice(0,2);
+      nota=`<tr class="nota"><td colspan="9"><div class="g"><span>Há itens desta NCM com alíquotas diferentes.</span>${op.map(c=>`<button data-ncombo="${j}" data-nc="${c.ci}">Usar ${txtAliq(c.a)} nos ${n} itens</button>`).join('')}</div></td></tr>`;}
+    else if(x.zero){const mm=memNcm(x);if(mm.length)nota=`<tr class="nota info"><td colspan="9"><div class="g">${mm.map((r,ri)=>`<span>Última usada em ${dataBR(String(r.atualizado_em).slice(0,10))}${chaveBen(r.ben)!==chaveBen(x.ben)?` (${r.ben?esc(r.ben):'sem benefício'})`:''}: ${txtAliq(ALIQ.map(f=>+r[f]||0))}</span><button data-nmem="${j}" data-nm="${ri}">Usar</button>`).join('')}<span class="hint">Confira na F5 antes de enviar ao cliente.</span></div></td></tr>`;}
+    return `<tr>${cab}${al}<td>${sel}</td><td class="n">${ic}</td></tr>${nota}`;}).join('')
+    :'<tr><td colspan="9"><span class="hint">Nenhum item na carga ainda. Importe a proforma ou adicione os itens abaixo.</span></td></tr>';
+  if(h===ncmHtml)return;ncmHtml=h;
+  const a=document.activeElement,tb=$('ncmTab'),id=a&&tb.contains(a)?a.id:'',txt=id&&a.tagName==='INPUT'?a.value:null;
+  tb.tBodies[0].innerHTML=h;
+  if(id){const el=$(id);if(el){el.focus();if(txt!=null){el.value=txt;try{el.select();}catch(e){}}}}
+  $('ncmSug').innerHTML=[...new Set([...NG.map(x=>x.ncm).filter(Boolean),...MEM.map(r=>r.ncm)])].map(n=>`<option value="${esc(n)}">`).join('');}
+function pintarAliqItens(){S.itens.forEach((it,i)=>{const c=$('al_'+i);if(!c)return;const z=!temAliq(it);
+  c.textContent=z?(temDado(it)?'sem alíquotas':''):ALIQ.map(f=>fmtIn(+it[f]||0,2)).join(' / ');c.classList.toggle('zero',z);});}
+document.addEventListener('pointerdown',()=>{ponteiro=true;},true);
+['pointerup','pointercancel','dragend'].forEach(t=>document.addEventListener(t,()=>{ponteiro=false;if(ncmPend)setTimeout(()=>pintarNcm(true),0);},true));
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')ponteiro=false;},true); /* a lista do select pode engolir o pointerup */
+const itensNcm=j=>NG[+j]?NG[+j].idx.map(i=>S.itens[i]).filter(Boolean):[];
+function mudouNcm(j){if(NG[+j]&&NG[+j].ncm)NCM_EDIT.add(NG[+j].k);marcarAlterado();calcular();}
+/* digitação: vale na hora para todos os itens da NCM; a tabela só é redesenhada ao sair do campo */
+$('ncmTab').addEventListener('input',e=>{const d=e.target.dataset;if(d.nf==null)return;const v=e.target.value.trim();
+  itensNcm(d.nj).forEach(it=>{it[d.nf]=ALIQ.includes(d.nf)?num(v):(v===''?null:num(v));});
+  if(ALIQ.includes(d.nf))mudouNcm(d.nj);else{marcarAlterado();calcular();}});
+$('ncmTab').addEventListener('change',e=>{const j=e.target.dataset.nreg;if(j==null)return;const v=e.target.value;
+  itensNcm(j).forEach(it=>{it.icmsReg=REG_OK(v)?v:null;});marcarAlterado();calcular();});
+$('ncmTab').addEventListener('focusout',()=>setTimeout(()=>pintarNcm(true),0));
+$('ncmTab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.nsel!=null){SEL.clear();itensNcm(d.nsel).forEach(it=>SEL.add(it));$('filtro').value='';aplicarFiltro();$('lote').scrollIntoView({behavior:'smooth',block:'nearest'});$('loteNcm').focus({preventScroll:true});return;}
+  const j=d.ncombo!=null?d.ncombo:d.nmem;if(j==null)return;
+  const a=d.ncombo!=null?NG[+j].combos[+d.nc].a:ALIQ.map(f=>+memNcm(NG[+j])[+d.nm][f]||0);
+  itensNcm(j).forEach(it=>ALIQ.forEach((f,i)=>it[f]=a[i]));mudouNcm(j);pintarJa();});
+
+/* ---------- alíquotas lembradas por NCM (tabela simula_ncm: só NCM, benefício, alíquotas e data) ---------- */
+let MEM=[];const NCM_EDIT=new Set(); /* NCMs com alíquota digitada ou confirmada neste estudo */
+function memNcm(x){const l=MEM.filter(r=>r.ncm===x.ncm),e=l.filter(r=>chaveBen(r.ben)===chaveBen(x.ben));return e.length?e.slice(0,1):l.slice(0,2);}
+async function carregarNcms(){if(!window.AGIL_HOSTED||!window.SB)return;
+  try{const {data,error}=await window.SB.from('simula_ncm').select('ncm,ben,ii,ipi,pis,cofins,atualizado_em').order('atualizado_em',{ascending:false}).limit(1000);
+    if(!error&&Array.isArray(data)){MEM=data;ncmHtml=null;pintarNcm();}}catch(e){}}
+async function lembrarNcms(){if(!window.AGIL_HOSTED||!window.SB||!NCM_EDIT.size)return;
+  const l=gruposEd().filter(x=>NCM_EDIT.has(x.k)&&/^\d{4}\.\d{2}\.\d{2}$/.test(x.ncm)&&x.combos.length===1&&(x.pis>0||x.cofins>0))
+    .map(x=>{const m=MEM.find(r=>r.ncm===x.ncm&&chaveBen(r.ben)===chaveBen(x.ben));return {ncm:x.ncm,ben:m?m.ben:x.ben.slice(0,160),ii:x.ii,ipi:x.ipi,pis:x.pis,cofins:x.cofins};});
+  NCM_EDIT.clear();if(!l.length)return;
+  try{const {error}=await window.SB.from('simula_ncm').upsert(l);if(!error)await carregarNcms();}catch(e){}}
 
 /* ---------- despesas extras ---------- */
 function renderExtras(){
@@ -493,7 +685,7 @@ $('extras').addEventListener('click',e=>{const d=e.target.dataset.xdel;if(d==nul
 $('btnAddExtra').onclick=()=>{S.extras.push({desc:'',valor:0});renderExtras();marcarAlterado();calcular();$(`ex_${S.extras.length-1}_d`).focus();};
 
 /* ---------- cálculo ---------- */
-let R=null,forcarNcm=false;
+let R=null;
 function calcular(){
   const g=S.g, cb=g.cambio||0, icms=(g.icms||0)/100, mar=g.modal==='maritimo';
   const fsOutra=!!(g.moedaFS&&g.moedaFS!==g.moeda), cbFS=fsOutra?(g.cambioFS||0):cb;
@@ -623,6 +815,7 @@ function pintar(){
   if(!aRows.length)aRows.push(`<tr><td colspan="3" class="hint">${pecem&&lcl?'Informe a cubagem e o peso bruto para calcular a armazenagem.':pecem?'Informe a quantidade de contêineres para calcular scanner, levante e armazenagem.':'Sem tabela automática para este destino.'}</td></tr>`);
   $('despAuto').tBodies[0].innerHTML=aRows.join('');
   $('barTotal').textContent=brl(R.total);$('barTrib').textContent=brl(R.trib);
+  $('topCli').textContent=S.g.cliente||'Cliente não informado';
   $('kTotal').textContent=brl(R.total);
   $('kTrib').textContent=brl(R.trib);
   $('kVA').textContent=brl(R.vaT);
@@ -636,9 +829,8 @@ function pintar(){
   $('resItens').tBodies[0].innerHTML=R.its.map((it,i)=>`<tr><td>${esc(nomeItem(it,i))}${it.ben?` <span class="tag">${esc(it.ben)}</span>`:''}</td><td style="white-space:nowrap">${esc(it.ncm)}</td>${CC.map(x=>c(x[1](it))).join('')}<td class="n">${fmtQ(it.qtd)}</td>${c(it.uni)}</tr>`).join('');
   $('resItens').tFoot.innerHTML=`<tr><td colspan="2">Total</td>${CC.map(x=>c(x[2])).join('')}<td class="n">${fmtQ(R.its.reduce((a,b)=>a+b.qtd,0))}</td><td></td></tr>`;
   const gs=gruposNcm();
-  GRUPOS=gs;
-  if(forcarNcm||!$('resNcm').contains(document.activeElement))$('resNcm').tBodies[0].innerHTML=gs.map((x,j)=>`<tr><td class="ncm">${x.ncm?esc(x.ncm):'<span class="tag warn">Sem NCM</span>'}</td><td>${x.ben?`<span class="tag">${esc(x.ben)}</span>`:'Integral'}</td><td class="n">${pct(x.ii)}</td><td class="n">${pct(x.ipi)}</td><td class="n">${pct(x.pis)}</td><td class="n">${pct(x.cofins)}</td><td><select id="reg_${j}" class="regsel" data-grpreg="${j}" aria-label="Regime do ICMS da NCM ${esc(x.ncm)}"><option value="">Padrão (${esc(REG_ICMS[regIcms()])})</option>${REG_LISTA.map(r=>`<option value="${r}"${x.ownReg&&x.reg===r?' selected':''}>${REG_ICMS[r]}</option>`).join('')}</select></td><td class="n">${zeroReg(x.reg)?`<span class="tag">${esc(REG_ICMS[x.reg])}</span>`:x.reg==='pauta'?`R$ <input id="pauta_${j}" class="num icms" data-grppauta="${j}" value="${x.ownPauta?esc(fmtIn(x.pauta,2)):''}" placeholder="${esc(fmtIn(g.icmsPauta||0,2))}" aria-label="Pauta do ICMS em R$ por kg da NCM ${esc(x.ncm)}"> /kg`:`<input id="icms_${j}" class="num icms" data-grp="${j}" value="${x.own?esc(fmtIn(x.icms,2)):''}" placeholder="${esc(fmtIn(g.icms||0,2))}" aria-label="ICMS % da NCM ${esc(x.ncm)}"> %`}</td></tr>`).join('');
-  forcarNcm=false;
+  $('resNcm').tBodies[0].innerHTML=gs.map(x=>`<tr><td class="ncm">${x.ncm?esc(x.ncm):'<span class="tag warn">Sem NCM</span>'}</td><td>${x.ben?`<span class="tag">${esc(x.ben)}</span>`:'Integral'}</td><td class="n">${pct(x.ii)}</td><td class="n">${pct(x.ipi)}</td><td class="n">${pct(x.pis)}</td><td class="n">${pct(x.cofins)}</td><td>${esc(REG_ICMS[x.reg])}</td><td class="n">${esc(icmsTxt(x))}</td></tr>`).join('');
+  pintarNcm();pintarAliqItens();
   $('obs').innerHTML=obsLista().map(o=>`<li>${esc(o)}</li>`).join('');
   pintarJson();
   pintarStatus();
@@ -658,6 +850,7 @@ function pendencias(){const g=S.g,p=[];if(S.exemplo)return p;
   const semNcm=its.filter(it=>!it.ncm).length;if(semNcm)p.push(`${semNcm} item(ns) sem NCM.`);
   const ncmRuim=its.filter(it=>it.ncm&&!/^\d{4}\.\d{2}\.\d{2}$/.test(it.ncm)).length;if(ncmRuim)p.push(`${ncmRuim} item(ns) com NCM fora do formato de 8 dígitos.`);
   const semAliq=its.filter(it=>!(+it.pis)&&!(+it.cofins)).length;if(semAliq)p.push(`${semAliq} item(ns) sem alíquotas de PIS e COFINS: confira na F5.`);
+  gruposEd().forEach(x=>{if(x.ncm&&x.combos.length>1)p.push(`A NCM ${x.ncm} tem itens com alíquotas diferentes: confira no quadro de NCMs.`);});
   const ncms=new Set(its.map(it=>it.ncm).filter(Boolean));if(ncms.size>(+g.adicoes||0))p.push(`Quantidade de adições (${fmt(g.adicoes||0,0)}) menor que o número de NCMs distintas (${ncms.size}).`);
   const pesos=its.map(it=>+it.peso||0);
   if(R.porPeso&&its.length>1&&pesos.every(x=>x===pesos[0]))p.push(`Todos os itens têm o mesmo peso (${fmt(pesos[0],2)} kg): o frete está sendo dividido em partes iguais. Se os pesos não são reais, escolha o rateio por valor.`);
@@ -712,12 +905,6 @@ $('txList').addEventListener('change',e=>{const el=e.target,i=el.dataset.tx;if(i
   if(el.type==='checkbox')t.icms=el.checked;else if(el.tagName==='SELECT'){t.modo=el.value;renderTx();}else return;marcarAlterado();calcular();});
 $('txList').addEventListener('click',e=>{const i=e.target.dataset.txdel;if(i==null)return;S.tribx.splice(+i,1);renderTx();marcarAlterado();calcular();});
 $('btnAddTx').onclick=()=>{(S.tribx=S.tribx||[]).push({nome:'',modo:'valor',v:0,icms:false});renderTx();$(`tx_${S.tribx.length-1}_n`).focus();};
-let GRUPOS=[];
-$('resNcm').addEventListener('input',e=>{const d=e.target.dataset,j=d.grp!=null?d.grp:d.grppauta;if(j==null)return;const x=GRUPOS[+j];if(!x)return;
-  const v=e.target.value.trim(),k=d.grp!=null?'icms':'icmsPauta';x.idx.forEach(i=>{S.itens[i][k]=v===''?null:num(v);});marcarAlterado();calcular();});
-$('resNcm').addEventListener('change',e=>{const j=e.target.dataset.grpreg;if(j==null)return;const x=GRUPOS[+j];if(!x)return;
-  const v=e.target.value;x.idx.forEach(i=>{S.itens[i].icmsReg=REG_OK(v)?v:null;});forcarNcm=true;marcarAlterado();calcular();});
-$('resNcm').addEventListener('focusout',()=>setTimeout(()=>{if(!$('resNcm').contains(document.activeElement))pintar();},0));
 function gruposNcm(){const m=new Map();
   R.its.forEach((it,i)=>{const own=it.icms!=null&&it.icms!=='',ownReg=REG_OK(it.icmsReg),ownPauta=it.icmsPauta!=null&&it.icmsPauta!=='';
     const k=[it.ncm||'',it.ben||'',+it.ii||0,+it.ipi||0,+it.pis||0,+it.cofins||0,own?+it.icms:'g',ownReg?it.icmsReg:'g',ownPauta?+it.icmsPauta:'g'].join('|');
@@ -775,15 +962,15 @@ $('btnCopiar').onclick=()=>copiar(resumoTexto(),'Resumo copiado');
 $('btnCopyJson').onclick=()=>copiar(JSON.stringify(S),'Dados copiados');
 $('btnLoadJson').onclick=async()=>{let d;try{d=JSON.parse($('json').value);if(!d.g||!Array.isArray(d.itens))throw 0;}catch(e){toast('Dados inválidos. Confira o texto colado.');return;}
   if(!(await descartarOk('Descartar e carregar')))return;
-  try{const meta=S.exemplo?metaVazia():S.meta;S=normalizar(d);S.exemplo=false;if(!d.meta)S.meta=meta;S.meta.alterado=true;iniciar();toast('Dados carregados. Salve uma versão para registrar.');}
+  try{const meta=S.exemplo?metaVazia():S.meta;S=normalizar(d);S.exemplo=false;if(!d.meta)S.meta=meta;S.meta.alterado=true;NCM_EDIT.clear();iniciar();toast('Dados carregados. Salve uma versão para registrar.');}
   catch(e){toast('Dados inválidos. Confira o texto colado.');}};
 $('btnNovo').onclick=async()=>{
   const ok=S.exemplo||!temConteudo()||await confirmar(`<p><b>Começar um novo estudo?</b></p><p>${S.meta.alterado&&!S.exemplo?'As alterações não salvas desta tela serão descartadas. ':''}As versões já salvas continuam no histórico.</p>`,'Novo estudo');
-  if(!ok)return;S=vazio();iniciar();toast('Novo estudo iniciado.');window.scrollTo({top:0,behavior:'smooth'});};
+  if(!ok)return;S=vazio();NCM_EDIT.clear();iniciar();toast('Novo estudo iniciado.');window.scrollTo({top:0,behavior:'smooth'});};
 $('btnDup').onclick=async()=>{if(S.exemplo){toast('Inicie um estudo para poder duplicá-lo.');return;}
   const ok=await confirmar(`<p><b>Duplicar ${S.meta.codigo?esc(refVer(S.meta.codigo,S.meta.versao)):'este estudo'}?</b></p><p>A cópia mantém cliente, itens, alíquotas e despesas, sem a fatura anexada, e recebe uma nova referência ao ser salva. O estudo original não muda.</p>`,'Duplicar');
   if(!ok)return;const c=normalizar(JSON.parse(JSON.stringify(S)));c.meta=metaVazia();c.anexos=[];c.itens.forEach(it=>{delete it.origem;});c.g.data=hojeLocal();c.g.vmercManual=false;delete c._pend;
-  S=c;iniciar();toast('Cópia criada. Salve para gerar a nova referência.');window.scrollTo({top:0,behavior:'smooth'});};
+  S=c;NCM_EDIT.clear();iniciar();toast('Cópia criada. Salve para gerar a nova referência.');window.scrollTo({top:0,behavior:'smooth'});};
 
 /* ---------- histórico (db) ---------- */
 let sample=null,assets=null,db=null,user=null,downloads=null,meuId=null,podeEscrever=null,ESTUDOS=[],LOG=[],NOMES={};
@@ -844,6 +1031,7 @@ async function salvarVersao(){
       criadoEm:S.meta.criadoEm,atualizadoEm:Date.now(),atualizadoPor:meuId});
     delete S._pend;
     try{await registrar((novo?'Estudo criado':'Nova versão salva')+(notas.length?` (${notas.join('; ')})`:''),{versaoKey:key});}catch(e){}
+    lembrarNcms();
     pintarJa();toast(base&&base<serverV&&!novo?`${refVer(S.meta.codigo,v)} salvo. Havia uma versão mais recente (${serverV}); a sua virou a ${v}.`:`${refVer(S.meta.codigo,v)} salvo.`);return true;
   }catch(e){S.meta={...ant};S.meta.alterado=true;pintarJa();
     if(e&&e.code==='invalid_argument'){podeEscrever=false;aplicarAcesso();toast('Seu acesso a esta página é de consulta: não é possível salvar versões.');return 'negado';}
@@ -868,7 +1056,7 @@ async function pintarHist(){
 }
 function abrirEstado(estado,info){S=normalizar(estado);S.exemplo=false;
   if(info){if(info.id)S.meta.id=info.id;if(info.codigo)S.meta.codigo=info.codigo;if(info.versao)S.meta.versao=+info.versao;if(info.versaoKey)S.meta.versaoKey=info.versaoKey;}
-  S.meta.base=+S.meta.versao||0;S.meta.alterado=false;delete S._pend;iniciar();window.scrollTo({top:0,behavior:'smooth'});}
+  S.meta.base=+S.meta.versao||0;S.meta.alterado=false;delete S._pend;NCM_EDIT.clear();iniciar();window.scrollTo({top:0,behavior:'smooth'});}
 async function obterEstado(x){if(x.estado)return x.estado;const key=x.versaoKey||(x.id&&x.versao?VKEY(x.estudoId||x.id,x.versao):null);if(!key||!db)throw {code:'not_found'};return lerVersao(key);}
 $('tbEst').addEventListener('click',async e=>{const id=e.target.dataset.abrir;if(!id)return;const x=ESTUDOS.find(z=>z.id===id);if(!x)return;
   if(!(await descartarOk('Descartar e abrir')))return;
@@ -883,7 +1071,7 @@ $('tbLog').addEventListener('click',async e=>{const id=e.target.dataset.versao;i
 $('busca').addEventListener('input',pintarHist);$('soEste').addEventListener('change',pintarHist);
 function aba(log){$('tabEst').setAttribute('aria-selected',String(!log));$('tabLog').setAttribute('aria-selected',String(log));$('paneEst').hidden=log;$('paneLog').hidden=!log;}
 $('tabEst').onclick=()=>aba(false);$('tabLog').onclick=()=>aba(true);
-$('btnHist').onclick=()=>$('secHist').scrollIntoView({behavior:'smooth'});
+$('btnHist').onclick=()=>{aba(false);$('secHist').scrollIntoView({behavior:'smooth'});};
 
 /* ---------- exportação ---------- */
 function nomeArquivo(ext){const base=refVer(S.meta.codigo,S.meta.versao)||`Estudo_${siglaCli(S.g.cliente)}`;return base+(S.meta.alterado?'_rascunho':'')+'.'+ext;}
@@ -1131,6 +1319,7 @@ async function aplicarImport(substituir){
   if(!IMP)return;const imp=IMP;IMP=null;$('impPrev').hidden=true;
   const impId='imp'+Date.now().toString(36);imp.itens.forEach(x=>{x.origem=impId;delete x._dif;});
   if(S.exemplo){S=vazio();}
+  imp.itens.forEach(x=>{const d=x.ncm&&!temAliq(x)?doadorNcm(chaveNcm(x.ncm,x.ben)):null;if(d)CAMPOS_NCM.forEach(k=>x[k]=d[k]);});
   const vazioItens=S.itens.length===1&&!S.itens[0].desc&&!S.itens[0].total&&!S.itens[0].ref;
   S.itens=substituir||vazioItens?imp.itens:[...S.itens,...imp.itens];
   if(!S.g.fatura&&imp.fatura)S.g.fatura=imp.fatura;if(!S.g.exportador&&imp.exportador)S.g.exportador=imp.exportador;
@@ -1142,7 +1331,7 @@ async function aplicarImport(substituir){
   S.meta.alterado=true;
   if(assets){try{impStatus('Guardando a proforma no estudo...',null);const up=await assets.upload(imp.arquivo);
       S.anexos=[...(S.anexos||[]),{id:up.id,imp:impId,nome:imp.arquivo.name,tam:up.sizeBytes,ts:Date.now()}];}catch(e){toast('Itens aplicados, mas a proforma não pôde ser anexada.');}}
-  iniciar();impStatus(`${imp.itens.length} item(ns) aplicados. Confira os dados, preencha as alíquotas e salve uma versão.${avisoMoeda}`,null);
+  iniciar();impStatus(`${imp.itens.length} item(ns) aplicados. ${S.itens.some(x=>!x.ncm)?'Selecione os itens sem NCM e aplique a NCM. Depois preencha':'Confira os dados, preencha'} as alíquotas no quadro de NCMs e salve uma versão.${avisoMoeda}`,null);
   S._pend=[...(S._pend||[]),`fatura ${imp.arquivo.name} importada`];
 }
 function pintarAnexos(){const a=S.anexos||[];$('anexoConf').hidden=true;
@@ -1180,7 +1369,7 @@ const box=$('impBox');
 ['dragleave','drop'].forEach(t=>box.addEventListener(t,e=>{e.preventDefault();box.classList.remove('drag');}));
 box.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)importar(f);});
 
-function iniciar(){preencherGerais();renderItens();renderExtras();renderTx();calcular();pintarJa();pintarHist();pintarAnexos();}
+function iniciar(){SEL.clear();selUlt=null;UNDO=null;$('btnLoteDes').hidden=true;$('filtro').value='';$('loteErr').textContent='';ncmHtml=null;preencherGerais();renderItens();renderExtras();renderTx();calcular();pintarJa();pintarHist();pintarAnexos();}
 iniciar();
 
 (async()=>{
@@ -1193,9 +1382,13 @@ iniciar();
   try{meuId=user&&user.id?await user.id():null;}catch(e){}
   try{podeEscrever=user&&user.can?await user.can('data.write'):null;}catch(e){podeEscrever=null;}
   aplicarAcesso();
+  carregarNcms();
   db.collection('estudos').orderBy('atualizadoEm','desc').limit(300).onSnapshot(s=>{ESTUDOS=s.docs.map(d=>({id:d.id,...d.data()}));pintarHist();pintarStatus();},()=>{});
   db.collection('historico').orderBy('ts','desc').limit(500).onSnapshot(s=>{LOG=s.docs.map(d=>({id:d.id,...d.data()}));pintarHist();},()=>{});
 })();
+
+/* altura da barra superior, usada pela faixa de seleção e pela rolagem até as seções */
+(()=>{const t=$('topo'),f=()=>document.documentElement.style.setProperty('--topo',t.offsetHeight+'px');f();if('ResizeObserver' in window)new ResizeObserver(f).observe(t);else window.addEventListener('resize',f);})();
 
 /* menu lateral: rolar até a seção e marcar a seção visível */
 (()=>{const bts=[...document.querySelectorAll('.nav [data-go]')];
