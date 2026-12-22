@@ -157,6 +157,9 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;m
 .topo .tacts button.sal{background:#48A5EF;border-color:#48A5EF;color:#06182a}
 .topo .tacts button.sal:hover{background:#6cb7f3;border-color:#6cb7f3}
 .topo .tacts button:disabled{opacity:.5}
+.novav{background:#F28C28;color:#2b1400;font-size:13.5px;font-weight:700}
+.novav .tin{padding-top:7px;padding-bottom:7px;justify-content:flex-start;gap:6px 14px}
+.novav button{background:#2b1400;border-color:#2b1400;color:#fff;padding:5px 12px;font-size:13px}
 /* ===== quadro de NCMs e aplicação em lote ===== */
 #ncmTab input.num{width:78px;padding:6px 7px}
 #ncmTab input.icms{width:78px}
@@ -273,7 +276,7 @@ button.azul:hover{filter:brightness(1.08)}
 </aside>
 
 <main class="pmain">
-<div class="topo" id="topo" role="region" aria-label="Estudo aberto"><div class="tin">
+<div class="topo" id="topo" role="region" aria-label="Estudo aberto"><div class="novav" id="novaVersao" role="status" hidden><div class="tin"><span>Há uma versão nova do Simula. O estudo aberto continua na tela ao atualizar.</span><button id="btnAtualizar">Atualizar agora</button></div></div><div class="tin">
   <div class="tid"><div class="tref"><span class="chip" id="chCodigo">Estudo não salvo</span><span class="chip" id="chStatus"></span></div><div class="tcli" id="topCli"></div></div>
   <div class="ttot" aria-live="polite"><div><span>Total da operação</span><b id="barTotal">R$ 0,00</b></div><div><span>Tributos</span><b id="barTrib">R$ 0,00</b></div></div>
   <div class="tacts">
@@ -439,11 +442,11 @@ button.azul:hover{filter:brightness(1.08)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script>
-<script src="js/plataforma.js"></script>
-<script src="js/planilha.js"></script>
-<script src="js/leitorpdf.js"></script>
-<script src="js/usuarios.js"></script>
+<script src="js/config.js?v=20261222-1634"></script>
+<script src="js/plataforma.js?v=20261222-1634"></script>
+<script src="js/planilha.js?v=20261222-1634"></script>
+<script src="js/leitorpdf.js?v=20261222-1634"></script>
+<script src="js/usuarios.js?v=20261222-1634"></script>
 <script>
 (function(){
 if(window.pdfjsLib){try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}catch(e){}}
@@ -1415,6 +1418,15 @@ iniciar();
   db.collection('historico').orderBy('ts','desc').limit(500).onSnapshot(s=>{LOG=s.docs.map(d=>({id:d.id,...d.data()}));pintarHist();},()=>{});
 })();
 
+/* versão publicada: a página compara a sua com versao.json e avisa quando ficou para trás */
+const VERSAO='20261222-1634';
+(()=>{let ult=0;const st=$('novaVersao');let nova='';
+ const ver=async()=>{if(nova||Date.now()-ult<60000||!/^https?:/.test(location.protocol))return;ult=Date.now();
+  try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VERSAO){nova=v;st.hidden=false;}}catch(e){}};
+ $('btnAtualizar').onclick=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(nova));};
+ ver();setInterval(ver,300000);window.addEventListener('focus',ver);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ver();});
+ document.querySelectorAll('#btnPDF,#btnXLS').forEach(b=>b.addEventListener('pointerenter',ver));})();
+
 /* altura da barra superior, usada pela faixa de seleção e pela rolagem até as seções */
 (()=>{const t=$('topo'),f=()=>document.documentElement.style.setProperty('--topo',t.offsetHeight+'px');f();if('ResizeObserver' in window)new ResizeObserver(f).observe(t);else window.addEventListener('resize',f);})();
 
@@ -1427,7 +1439,7 @@ iniciar();
    let best=null,bv=0;bts.forEach(b=>{const v=vis.get(b.dataset.go)||0;if(v>bv){bv=v;best=b.dataset.go;}});if(best)marcar(best);},
    {rootMargin:'-80px 0px -45% 0px',threshold:[0,.05,.2,.5,1]});
   bts.forEach(b=>{const s=document.getElementById(b.dataset.go);if(s)io.observe(s);});}
- const st=document.getElementById('navSt');if(st&&typeof TAB_ANO!=='undefined')st.textContent=`Tabelas e salário mínimo de ${TAB_ANO}`;
+ const st=document.getElementById('navSt');if(st&&typeof TAB_ANO!=='undefined')st.innerHTML=`Tabelas e salário mínimo de ${TAB_ANO}`+(VERSAO?`<br>Versão ${esc(VERSAO.replace(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})$/,'$3/$2/$1 $4:$5'))}`:'');
 })();
 })();
 </script>
