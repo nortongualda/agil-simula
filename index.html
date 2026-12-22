@@ -442,11 +442,11 @@ button.azul:hover{filter:brightness(1.08)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js?v=20261222-1634"></script>
-<script src="js/plataforma.js?v=20261222-1634"></script>
-<script src="js/planilha.js?v=20261222-1634"></script>
-<script src="js/leitorpdf.js?v=20261222-1634"></script>
-<script src="js/usuarios.js?v=20261222-1634"></script>
+<script src="js/config.js?v=20261222-1638"></script>
+<script src="js/plataforma.js?v=20261222-1638"></script>
+<script src="js/planilha.js?v=20261222-1638"></script>
+<script src="js/leitorpdf.js?v=20261222-1638"></script>
+<script src="js/usuarios.js?v=20261222-1638"></script>
 <script>
 (function(){
 if(window.pdfjsLib){try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}catch(e){}}
@@ -811,7 +811,7 @@ function pintar(){
   $('boxCambioFS').hidden=!R.fsOutra;$('lblCambioFS').textContent=`Câmbio ${g.moedaFS||'frete/seguro'} (R$)`;
   $('hintRateio').textContent=R.rateioAviso;$('hintRateio').hidden=!R.rateioAviso;
   $('hintHonor').textContent=Math.abs((g.honor||0)-HONOR_PADRAO)<.005?`Padrão: 1,5 salário mínimo (${brl(SM)} em ${TAB_ANO}).`:`Valor informado. O padrão é 1,5 salário mínimo: ${brl(HONOR_PADRAO)}.`;
-  $('hintDias').textContent=pecem&&lcl?'Pecém LCL: armazenagem em armazém por tonelada ou m³ (o maior), em períodos de 10 dias, padrão de 20 dias.':pecem?'Pecém: padrão de 20 dias (períodos de 10 dias, free time de 10 dias corridos).':(g.modal==='aereo'&&g.destino==='fortaleza')?'Fortaleza: padrão de 10 dias úteis no TECA.':'Outro destino: dias informativos, as despesas locais são manuais.';
+  $('hintDias').textContent=pecem&&lcl?'Pecém LCL: armazenagem em armazém por tonelada ou m³ (o maior), em períodos de 10 dias, padrão de 20 dias.':pecem?'Pecém: padrão de 20 dias (períodos de 10 dias, free time de 10 dias corridos).':(g.modal==='aereo'&&g.destino==='fortaleza')?'Fortaleza: padrão de 10 dias úteis no TECA.':'Outro destino: os dias de armazenagem saem no PDF, mas não calculam valor; informe a armazenagem em Despesas locais.';
   $('boxDestino').hidden=g.destino!=='outro';
   $('bDespesas').hidden=!(g.destino==='outro'&&!S.extras.some(x=>x.valor>0));
   const fm=$('g_vmerc');
@@ -1134,7 +1134,7 @@ function gerarPDF(){
     body:[[B('Cliente'),cab(g.cliente,76),B('Exportador'),cab(g.exportador,54),B('Fatura'),cab(g.fatura,26),B('Data'),dataBR(g.data)],
           [B('Modal'),nomeModal(),B('Origem'),cab(g.origem,54),B('Destino'),cab(nomeDestino(),26),B('Incoterm'),cab(g.incoterm,22)],
           [B('Mercadoria'),`${g.moeda} ${fmt(R.fobT)}`,B('Frete'),`${moedaFS()} ${fmt(g.frete)}`,B('Seguro'),cab(`${moedaFS()} ${fmt(g.seguro)}`,26),B('Câmbio'),cab(`${g.moeda} ${fmt(g.cambio,4)}${R.fsOutra?` | ${g.moedaFS} ${fmt(g.cambioFS,4)}`:''}`,22)],
-          [B('Adições / ICMS'),`${fmt(g.adicoes,0)} / ${icmsGeralTxt()}`,B('Carga'),cab((nomeCarga()||'-').replace(/³/g,'3'),54),B('Armazenagem'),{content:g.destino==='outro'?'Informada manualmente':`${fmt(g.dias||0,0)} dia(s)${g.modal==='aereo'?' úteis':''}`,colSpan:3}]]});
+          [B('Adições / ICMS'),`${fmt(g.adicoes,0)} / ${icmsGeralTxt()}`,B('Carga'),cab((nomeCarga()||'-').replace(/³/g,'3'),54),B('Armazenagem'),{content:g.dias>0?`${fmt(g.dias,0)} dia(s)${g.modal==='aereo'&&g.destino!=='outro'?' úteis':''}`:(g.destino==='outro'?'-':'0 dia(s)'),colSpan:3}]]});
   /* RESUMO GERAL */
   let y=secao('RESUMO GERAL',doc.lastAutoTable.finalY+7);
   const gap=4,bw=(W-28-gap*3)/4,bh=24;y+=1;
@@ -1419,7 +1419,7 @@ iniciar();
 })();
 
 /* versão publicada: a página compara a sua com versao.json e avisa quando ficou para trás */
-const VERSAO='20261222-1634';
+const VERSAO='20261222-1638';
 (()=>{let ult=0;const st=$('novaVersao');let nova='';
  const ver=async()=>{if(nova||Date.now()-ult<60000||!/^https?:/.test(location.protocol))return;ult=Date.now();
   try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VERSAO){nova=v;st.hidden=false;}}catch(e){}};
