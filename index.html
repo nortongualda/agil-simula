@@ -306,6 +306,7 @@ button.azul:hover{filter:brightness(1.08)}
       <label class="fr"><span>Modal</span><select id="g_modal" data-g="modal"><option value="maritimo">Marítimo</option><option value="aereo">Aéreo</option></select></label>
       <label class="fr"><span>Origem</span><input id="g_origem" data-g="origem" placeholder="Porto/aeroporto"></label>
       <label class="fr"><span>Destino</span><select id="g_destino" data-g="destino"></select></label>
+      <label class="fr" id="boxDestino"><span id="lblDestino">Porto de destino</span><input id="g_destinoNome" data-g="destinoNome" list="destSug" maxlength="60" autocomplete="off" placeholder="Ex.: Salvador (BA)"><datalist id="destSug"></datalist></label>
       <label class="fr" id="boxTipo"><span>Tipo de carga</span><select id="g_carga" data-g="carga"><option value="fcl">FCL (contêiner cheio)</option><option value="lcl">LCL (carga consolidada)</option></select></label>
       <div id="boxCont">
        <div class="fr"><span>Contêineres 20' / 40'</span><div class="duo"><input id="g_c20" class="num" data-g="c20" data-n aria-label="Contêineres de 20 pés" placeholder="20'"><input id="g_c40" class="num" data-g="c40" data-n aria-label="Contêineres de 40 pés" placeholder="40'"></div></div>
@@ -460,12 +461,12 @@ const TAB_ANO=2026; /* ano das tabelas embutidas: salário mínimo, CIPP, Frapor
 function novoItem(){return {ref:'',desc:'',ncm:'',qtd:0,unit:0,total:0,modo:'unit',peso:0,ii:0,ipi:0,pis:0,cofins:0,icms:null,icmsReg:null,icmsPauta:null,ben:''};}
 function metaVazia(){return {id:null,codigo:null,versao:0,base:0,versaoKey:null,criadoEm:null,alterado:true};}
 function exemplo(){return {exemplo:true,meta:metaVazia(),
-  g:{cliente:'Cliente exemplo',exportador:'Exportador exemplo',fatura:'INV-0000',data:hoje,modal:'maritimo',origem:'Shanghai, CN',destino:'pecem',carga:'fcl',incoterm:'FOB',moeda:'USD',cambio:5.0096,moedaFS:'',cambioFS:0,rateio:'peso',vmerc:0,vmercManual:false,frete:3200,seguro:150,adicoes:2,icms:20,icmsReg:'integral',icmsPauta:0,dias:20,c20:0,c40:1,imo:false,cbm:0,pbruto:0,bls:1,honor:HONOR_PADRAO,obsExtra:''},
+  g:{cliente:'Cliente exemplo',exportador:'Exportador exemplo',fatura:'INV-0000',data:hoje,modal:'maritimo',origem:'Shanghai, CN',destino:'pecem',destinoNome:'',carga:'fcl',incoterm:'FOB',moeda:'USD',cambio:5.0096,moedaFS:'',cambioFS:0,rateio:'peso',vmerc:0,vmercManual:false,frete:3200,seguro:150,adicoes:2,icms:20,icmsReg:'integral',icmsPauta:0,dias:20,c20:0,c40:1,imo:false,cbm:0,pbruto:0,bls:1,honor:HONOR_PADRAO,obsExtra:''},
   itens:[{ref:'VE-2SS',desc:'Válvula esfera inox 2"',ncm:'8481.80.95',qtd:400,unit:38.5,total:15400,modo:'unit',peso:1800,ii:14.4,ipi:3.25,pis:2.1,cofins:9.65,ben:''},
          {ref:'BC-3CV',desc:'Bomba centrífuga 3 cv',ncm:'8413.70.80',qtd:25,unit:410,total:10250,modo:'unit',peso:1250,ii:14.4,ipi:0,pis:2.1,cofins:9.65,ben:''}],
   extras:[]};}
 function vazio(){return {exemplo:false,meta:metaVazia(),
-  g:{cliente:'',exportador:'',fatura:'',data:hoje,modal:'maritimo',origem:'',destino:'pecem',carga:'fcl',incoterm:'',moeda:'USD',cambio:0,moedaFS:'',cambioFS:0,rateio:'peso',vmerc:0,vmercManual:false,frete:0,seguro:0,adicoes:1,icms:20,icmsReg:'integral',icmsPauta:0,dias:20,c20:0,c40:0,imo:false,cbm:0,pbruto:0,bls:1,honor:HONOR_PADRAO,obsExtra:''},
+  g:{cliente:'',exportador:'',fatura:'',data:hoje,modal:'maritimo',origem:'',destino:'pecem',destinoNome:'',carga:'fcl',incoterm:'',moeda:'USD',cambio:0,moedaFS:'',cambioFS:0,rateio:'peso',vmerc:0,vmercManual:false,frete:0,seguro:0,adicoes:1,icms:20,icmsReg:'integral',icmsPauta:0,dias:20,c20:0,c40:0,imo:false,cbm:0,pbruto:0,bls:1,honor:HONOR_PADRAO,obsExtra:''},
   itens:[novoItem()],extras:[],anexos:[],tribx:[]};}
 function fmtNCM(v){const t=String(v??'').trim(),dg=t.replace(/\D/g,'');return dg.length===8?`${dg.slice(0,4)}.${dg.slice(4,6)}.${dg.slice(6)}`:t;}
 function normalizar(d){const b=vazio();return {exemplo:!!d.exemplo,meta:{...metaVazia(),...(d.meta||{})},g:{...b.g,...(d.g||{})},
@@ -500,12 +501,17 @@ function pecemArm(tab,d){if(!(d>0))return 0;const p=Math.ceil(d/10);let t=0;for(
 function marcarAlterado(){if(!S.meta.alterado){S.meta.alterado=true;}}
 
 /* ---------- destino conforme modal ---------- */
+/* sugestões para "Outro"; o campo aceita qualquer texto */
+const PORTOS=['Salvador (BA)','Suape (PE)','Mucuripe, Fortaleza (CE)','Natal (RN)','Cabedelo (PB)','Maceió (AL)','Itaqui, São Luís (MA)','Vila do Conde (PA)','Manaus (AM)','Vitória (ES)','Rio de Janeiro (RJ)','Santos (SP)','Paranaguá (PR)','Itajaí (SC)','Navegantes (SC)','Itapoá (SC)','Rio Grande (RS)'];
+const AEROPORTOS=['Guarulhos (SP)','Viracopos, Campinas (SP)','Galeão, Rio de Janeiro (RJ)','Confins, Belo Horizonte (MG)','Recife (PE)','Salvador (BA)','Natal (RN)','Manaus (AM)','Brasília (DF)','Curitiba (PR)','Porto Alegre (RS)'];
 function opcoesDestino(){
   const sel=$('g_destino'),m=S.g.modal;
-  const ops=m==='aereo'?[['fortaleza','Fortaleza (Aeroporto)'],['outro','Outro']]:[['pecem','Pecém (CIPP)'],['outro','Outro']];
+  const ops=m==='aereo'?[['fortaleza','Fortaleza (Aeroporto)'],['outro','Outro (informar)']]:[['pecem','Pecém (CIPP)'],['outro','Outro (informar)']];
   if(!ops.some(o=>o[0]===S.g.destino))S.g.destino=ops[0][0];
   sel.innerHTML=ops.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
   sel.value=S.g.destino;
+  $('lblDestino').textContent=m==='aereo'?'Aeroporto de destino':'Porto de destino';
+  $('destSug').innerHTML=(m==='aereo'?AEROPORTOS:PORTOS).map(x=>`<option value="${x}">`).join('');
 }
 function preencherGerais(){
   opcoesDestino();
@@ -521,6 +527,7 @@ document.querySelectorAll('[data-g]').forEach(el=>{
     if(k==='moeda'||k==='moedaFS')S.g[k]=String(S.g[k]||'').toUpperCase().trim();
     if(k==='modal'){S.g.dias=S.g.modal==='aereo'?10:20;opcoesDestino();$('g_dias').value=fmtIn(S.g.dias);}
     marcarAlterado();calcular();
+    if(k==='destino'&&S.g.destino==='outro'){pintarJa();$('g_destinoNome').focus();}
   });
 });
 
@@ -756,7 +763,7 @@ function nomeCarga(){const g=S.g;if(g.modal==='aereo')return g.pbruto>0?`${fmt(g
   if(g.carga==='lcl')return [g.cbm>0?`${fmt(g.cbm,3)} m³`:'',g.pbruto>0?`${fmt(g.pbruto,2)} kg brutos`:''].filter(Boolean).join(' | ');
   return [g.c20>0?`${fmt(g.c20,0)} x 20'`:'',g.c40>0?`${fmt(g.c40,0)} x 40'`:''].filter(Boolean).join(' + ')+(g.imo?' (IMO)':'');}
 function nomeModal(){const g=S.g;return g.modal==='aereo'?'Aéreo':(g.carga==='lcl'?'Marítimo LCL':'Marítimo FCL');}
-function nomeDestino(){const g=S.g;return g.destino==='pecem'?'Pecém (CIPP)':g.destino==='fortaleza'?'Fortaleza (Aeroporto)':'Outro';}
+function nomeDestino(){const g=S.g;return g.destino==='pecem'?'Pecém (CIPP)':g.destino==='fortaleza'?'Fortaleza (Aeroporto)':(String(g.destinoNome||'').trim()||'Outro');}
 
 function obsLista(){
   const g=S.g,o=[];
@@ -802,6 +809,7 @@ function pintar(){
   $('hintRateio').textContent=R.rateioAviso;$('hintRateio').hidden=!R.rateioAviso;
   $('hintHonor').textContent=Math.abs((g.honor||0)-HONOR_PADRAO)<.005?`Padrão: 1,5 salário mínimo (${brl(SM)} em ${TAB_ANO}).`:`Valor informado. O padrão é 1,5 salário mínimo: ${brl(HONOR_PADRAO)}.`;
   $('hintDias').textContent=pecem&&lcl?'Pecém LCL: armazenagem em armazém por tonelada ou m³ (o maior), em períodos de 10 dias, padrão de 20 dias.':pecem?'Pecém: padrão de 20 dias (períodos de 10 dias, free time de 10 dias corridos).':(g.modal==='aereo'&&g.destino==='fortaleza')?'Fortaleza: padrão de 10 dias úteis no TECA.':'Outro destino: dias informativos, as despesas locais são manuais.';
+  $('boxDestino').hidden=g.destino!=='outro';
   $('bDespesas').hidden=!(g.destino==='outro'&&!S.extras.some(x=>x.valor>0));
   const fm=$('g_vmerc');
   if(!g.vmercManual){g.vmerc=r2(R.fobT);if(document.activeElement!==fm)fm.value=fmtIn(g.vmerc,2);}
@@ -859,6 +867,7 @@ function pendencias(){const g=S.g,p=[];if(S.exemplo)return p;
   if(g.modal==='maritimo'&&g.destino==='pecem'){if(g.carga==='lcl'){if(!(g.cbm>0)&&!(g.pbruto>0))p.push('LCL no Pecém: informe a cubagem e o peso bruto para calcular a armazenagem.');}
     else if(!((+g.c20||0)+(+g.c40||0)))p.push('FCL no Pecém: informe a quantidade de contêineres.');}
   if(g.modal==='aereo'&&g.destino==='fortaleza'&&!(R.pesoT>0)&&!(g.pbruto>0))p.push('Aéreo em Fortaleza: informe o peso para calcular a capatazia.');
+  if(g.destino==='outro'&&!String(g.destinoNome||'').trim())p.push(`Informe o ${g.modal==='aereo'?'aeroporto':'porto'} de destino: sem ele, o PDF sai com "Outro".`);
   if(g.destino==='outro'&&!S.extras.some(x=>x.valor>0))p.push('Destino fora do Pecém e de Fortaleza: informe as despesas locais.');
   {const ip=its.filter(it=>regItem(it)==='pauta');
    if(ip.length){if(ip.some(it=>!(pautaItem(it)>0)))p.push('ICMS por pauta: informe o valor da pauta em R$ por kg.');
